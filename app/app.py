@@ -1,5 +1,14 @@
 """Streamlit interface for the scam-message classifier."""
 
+from pathlib import Path
+import sys
+
+# Streamlit Cloud may execute this file with app/ as the import root.
+# Add the repository root so the sibling src/ package is importable.
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 import streamlit as st
 
 from src.predict import predict_message

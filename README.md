@@ -1,188 +1,125 @@
 # AI-Powered Scam Threat Detection System
 
-An NLP-based Machine Learning system designed to detect scam and phishing-related messages using text preprocessing, feature extraction, and classification techniques.
+A small machine-learning project that classifies SMS-style text messages as **spam** or **ham (legitimate)** using a TF-IDF and Multinomial Naive Bayes pipeline. A Streamlit interface makes it easy to try the classifier.
 
-The project combines concepts from cybersecurity and machine learning to identify potentially malicious SMS messages or text content and classify them as either **Scam** or **Legitimate**.
+> **Important:** This is an educational baseline, not a production security product. A message classified as safe can still be malicious. Never treat the prediction as a guarantee or use it as the sole basis for a security decision.
 
----
+## Features
 
-# Features
+- Text-message classification with a scikit-learn pipeline.
+- TF-IDF feature extraction with unigram and bigram features.
+- Multinomial Naive Bayes classifier.
+- Stratified train/test split and printed evaluation metrics.
+- Command-line prediction helper.
+- Streamlit user interface.
 
-* Text preprocessing pipeline
-* Stopword removal using NLTK
-* TF-IDF vectorization
-* Machine Learning-based classification
-* Scam vs Legitimate message prediction
-* Modular project structure
-* Model saving and loading support
+## Repository layout
 
----
-
-# Tech Stack
-
-## Languages
-
-* Python
-
-## Libraries & Tools
-
-* Scikit-learn
-* Pandas
-* NumPy
-* NLTK
-* Jupyter Notebook
-* Pickle
-
----
-
-# Project Structure
-
-```bash
-ai-threat-detection-system/
-│
+```text
+.
 ├── app/
+│   └── app.py
 ├── data/
 │   └── spam.csv
-│
 ├── models/
-│   ├── model.pkl
-│   └── vectorizer.pkl
-│
+│   └── model.pkl
 ├── src/
+│   ├── predict.py
 │   ├── preprocessing.py
-│   ├── train_model.py
-│   └── predict.py
-│
-├── eda.ipynb
-├── README.md
+│   └── train_model.py
 ├── requirements.txt
+└── README.md
 ```
 
----
+## Requirements
 
-# Dataset
+- Python 3.10 or newer
+- pip
 
-The project uses publicly available spam/phishing message datasets containing SMS and text-based scam samples.
+## Setup
 
-Example dataset format:
-
-| label | text                                   |
-| ----- | -------------------------------------- |
-| spam  | Congratulations! You won a free iPhone |
-| ham   | Hey, are we meeting today?             |
-
-Approximate dataset size:
-
-* 50,000+ text samples
-
----
-
-# Machine Learning Pipeline
-
-## 1. Text Preprocessing
-
-The preprocessing stage includes:
-
-* Lowercasing
-* Removing special characters
-* Tokenization
-* Stopword removal
-
-## 2. Feature Extraction
-
-TF-IDF Vectorization is used to convert textual data into numerical features suitable for machine learning models.
-
-## 3. Model Training
-
-The project uses:
-
-* Multinomial Naive Bayes Classifier
-
-## 4. Prediction
-
-The trained model predicts whether a given message is:
-
-* Scam
-* Legitimate
-
----
-
-# Model Performance
-
-| Metric   | Score |
-| -------- | ----- |
-| Accuracy | ~91%  |
-| F1 Score | ~0.89 |
-
----
-
-# Installation
-
-Clone the repository:
+Clone the repository and enter its directory:
 
 ```bash
-git clone https://github.com/your-username/AI-Powered-Scam-Threat-Detection-System.git
-```
-
-Move into the project directory:
-
-```bash
+git clone https://github.com/aaa-aashna/AI-Powered-Scam-Threat-Detection-System.git
 cd AI-Powered-Scam-Threat-Detection-System
+```
+
+Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+macOS / Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Windows PowerShell:
+
+```powershell
+.venv\\Scripts\\Activate.ps1
 ```
 
 Install dependencies:
 
 ```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
----
+## Train and evaluate
 
-# Run the Project
-
-## Train the model
+The training script reads the SMS Spam Collection-style CSV in `data/spam.csv`. It supports the original `v1` / `v2` column names and normalized `label` / `message` names.
 
 ```bash
-python src/train_model.py
+python -m src.train_model
 ```
 
-## Run prediction
+The script creates a stratified 80/20 train/test split, prints accuracy and a classification report, and saves the fitted pipeline to `models/model.pkl`.
+
+## Run a prediction in the terminal
 
 ```bash
-python src/predict.py
+python -m src.predict
 ```
 
-Enter a sample message:
+Enter a message when prompted. The prediction helper returns `Scam` or `Safe`.
+
+## Run the web app
+
+From the repository root:
 
 ```bash
-Congratulations! You won a free vacation package.
+streamlit run app/app.py
 ```
 
-Example Output:
+Paste a message into the text area and select **Analyze message**.
 
-```bash
-Scam Message
-```
+## Dataset
 
----
+The checked-in `data/spam.csv` uses the familiar SMS spam dataset structure: `v1` contains the class label (`ham` or `spam`) and `v2` contains the message text. Review the dataset's original source and license/usage terms before redistributing it outside this repository.
 
-# Future Improvements
+## Evaluation and limitations
 
-* Deep Learning-based NLP models
-* Real-time phishing URL detection
-* Email scam analysis
-* Web application deployment
-* Transformer/LLM integration
-* Multi-language scam detection
+Evaluation metrics are calculated from a held-out split when training runs. No fixed accuracy or F1 score is claimed here because results depend on the data and installed library versions.
 
----
+This baseline:
+- detects patterns in SMS-like text and may not generalize to emails, URLs, other languages, or new scam campaigns;
+- can produce false positives and false negatives;
+- does not inspect URLs, attachments, sender reputation, or external threat intelligence;
+- should not be used as the only safeguard against fraud.
 
-# Applications
+## Security note
 
-* Cybersecurity systems
-* Spam filtering
-* Fraud prevention
-* Threat intelligence systems
-* Intelligent communication security
+The model file is a serialized Python object. Only load model artifacts from sources you trust. For reproducible deployment, train the model from the checked-in source and dataset in a controlled environment.
 
-#
+## Contributing
+
+Issues and pull requests are welcome. Please include reproduction steps and relevant test details when reporting a bug.
+
+## License
+
+No license is currently included. Until a license is added, this repository is publicly viewable but reuse and redistribution permissions are not explicitly granted. Add a license only after confirming the intended terms for both your code and the dataset.
